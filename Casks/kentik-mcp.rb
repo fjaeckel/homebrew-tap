@@ -34,8 +34,12 @@ cask "kentik-mcp" do
   binary "kentik-mcp"
 
   postflight_steps do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/kentik-mcp"]
+    on_macos do
+      run "/usr/bin/xattr",
+          args:           ["-dr", "com.apple.quarantine", "{{staged_path}}/kentik-mcp"],
+          writable_paths: ["kentik-mcp"],
+          writable_base:  :staged_path,
+          must_succeed:   false
     end
   end
 
